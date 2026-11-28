@@ -8,15 +8,36 @@
   "homepage": "https://xcrop.io/mcp",
   "repository": {
     "type": "git",
-    "url": "https://github.com/xcrop-io/xcrop-mcp.git"
+    "url": "git+https://github.com/xcrop-io/xcrop-mcp.git"
   },
   "bugs": "https://github.com/xcrop-io/xcrop-mcp/issues",
-  "keywords": ["mcp", "model-context-protocol", "mcp-server", "twitter", "x", "twitter-api", "claude", "cursor", "xcrop"],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "twitter",
+    "x",
+    "twitter-api",
+    "claude",
+    "cursor",
+    "xcrop"
+  ],
   "type": "module",
-  "bin": { "xcrop-mcp": "bin/xcrop-mcp.js" },
-  "exports": { ".": "./src/bridge.js" },
-  "files": ["bin", "src", "README.md", "LICENSE"],
-  "publishConfig": { "access": "public" },
+  "bin": {
+    "xcrop-mcp": "bin/xcrop-mcp.js"
+  },
+  "exports": {
+    ".": "./src/bridge.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "test": "node --test test/bridge.test.js test/cli.test.js"
   },
