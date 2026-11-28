@@ -1,0 +1,26 @@
+{
+  "name": "@xcrop/mcp",
+  "version": "1.0.0",
+  "description": "MCP server for X (Twitter) data: profiles, posts, search, followers, trends and repost/reply/quote/follow checks through the XCROP API",
+  "mcpName": "io.xcrop/x-data",
+  "author": "XCROP <support@xcrop.io>",
+  "license": "MIT",
+  "homepage": "https://xcrop.io/mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xcrop-io/xcrop-mcp.git"
+  },
+  "bugs": "https://github.com/xcrop-io/xcrop-mcp/issues",
+  "keywords": ["mcp", "model-context-protocol", "mcp-server", "twitter", "x", "twitter-api", "claude", "cursor", "xcrop"],
+  "type": "module",
+  "bin": { "xcrop-mcp": "bin/xcrop-mcp.js" },
+  "exports": { ".": "./src/bridge.js" },
+  "files": ["bin", "src", "README.md", "LICENSE"],
+  "publishConfig": { "access": "public" },
+  "scripts": {
+    "test": "node --test test/bridge.test.js test/cli.test.js"
+  },
+  "engines": {
+    "node": ">=18.17.0"
+  }
+}
