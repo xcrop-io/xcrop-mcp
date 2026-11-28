@@ -1,6 +1,6 @@
 {
   "name": "@xcrop/mcp",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "MCP server for X (Twitter) data: profiles, posts, search, followers, trends and repost/reply/quote/follow checks through the XCROP API",
   "mcpName": "io.xcrop/x-data",
   "author": "XCROP <support@xcrop.io>",

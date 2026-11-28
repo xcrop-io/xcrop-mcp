@@ -12,10 +12,10 @@ There are two ways to connect:
 
 | | When to use |
 |---|---|
-| **Hosted server** `https://xcrop.io/api/mcp` | Your client supports remote MCP servers over HTTP (Claude Code, Claude, ChatGPT, Cursor, VS Code). Nothing to install. Setup: [xcrop.io/mcp](https://xcrop.io/mcp) |
-| **This package** `npx -y @xcrop/mcp` | Your client only runs local (stdio) servers, or you prefer the key in an environment variable |
+| **This package** `npx -y @xcrop/mcp` | A local (stdio) server: Claude Desktop, Claude Code, Cursor, VS Code, or any client that runs MCP servers as a process |
+| **Hosted server** `https://xcrop.io/api/mcp` | Your client supports remote MCP servers over HTTP and you want nothing to install. Setup: [xcrop.io/mcp](https://xcrop.io/mcp) |
 
-This package is a thin stdio bridge to the hosted server: each message goes to `https://xcrop.io/api/mcp` with your key, so both ways expose the same tools and the tool list is always current.
+This package runs the MCP server on your machine: the 14 tools (`src/server.js`) answer here, and each tool call becomes one request to the public [XCROP REST API](https://xcrop.io/docs) (`https://xcrop.io/api/v2/...`) with your key. `src/server.js` is generated from the same code as the hosted server, so both ways expose identical tools.
 
 ## Get an API key
 
@@ -115,15 +115,27 @@ List tools take `count` and return `next_cursor`; the model asks for the next pa
 | Variable | Default | Meaning |
 |---|---|---|
 | `XCROP_API_KEY` | none | Your key (`xc_live_...`). Without it the tools answer with setup instructions |
-| `XCROP_MCP_URL` | `https://xcrop.io/api/mcp` | Server to forward to |
+| `XCROP_API_URL` | `https://xcrop.io/api` | Base URL of the XCROP REST API |
 
-The key is sent only to `XCROP_MCP_URL`, as an `Authorization: Bearer` header, and is never printed. A URL carrying `?key=xc_live_...` also works: the key is taken out of the URL and sent as the header instead.
+The key is sent only to `XCROP_API_URL`, as an `Authorization: Bearer` header, and is never printed or shown to the model.
+
+Upgrading from 1.0.x: `XCROP_MCP_URL` is no longer used. A key given there as `?key=` is still picked up, with a notice on stderr; move it to `XCROP_API_KEY`.
+
+## How it works
+
+```
+MCP client ──stdio──▶ xcrop-mcp (this package)
+                        ├─ initialize, tools/list: answered locally
+                        └─ tools/call ──HTTPS + your key──▶ https://xcrop.io/api/v2/...
+```
+
+Tool inputs are validated before any request (handles, post ids, page sizes are clamped), so a model cannot page through thousands of results on its own and spend your credits. Long replies are trimmed to fit the client and say so.
 
 ## Development
 
 ```bash
 npm test                      # unit tests, no network
-node bin/xcrop-mcp.js         # run the bridge; type JSON-RPC lines on stdin
+node bin/xcrop-mcp.js         # run the server; type JSON-RPC lines on stdin
 ```
 
 ## Links
