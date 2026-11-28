@@ -195,7 +195,9 @@ async function handleRpc(msg, apiKey, fetcher, onCall) {
     case "tools/list":
       return reply({
         result: {
-          tools: TOOLS.map(({ name, title, description, inputSchema }) => ({ name, title, description, inputSchema, annotations: { readOnlyHint: true, openWorldHint: true } }))
+          // title twice on purpose: the spec's top-level `title`, and `annotations.title`, which the Claude directory
+          // submission flags as missing on every tool without it (28/11)
+          tools: TOOLS.map(({ name, title, description, inputSchema }) => ({ name, title, description, inputSchema, annotations: { title, readOnlyHint: true, openWorldHint: true } }))
         }
       });
     case "tools/call": {
