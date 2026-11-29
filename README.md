@@ -1,6 +1,6 @@
 # XCROP MCP server for X (Twitter) data
 
-[![npm](https://img.shields.io/npm/v/@xcrop/mcp)](https://www.npmjs.com/package/@xcrop/mcp) [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![npm](https://img.shields.io/npm/v/@xcrop/mcp)](https://www.npmjs.com/package/@xcrop/mcp) [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![XCROP MCP server on Glama](https://glama.ai/mcp/servers/xcrop-io/xcrop-mcp/badges/score.svg)](https://glama.ai/mcp/servers/xcrop-io/xcrop-mcp)
 
 An [MCP](https://modelcontextprotocol.io) server that gives Claude, Cursor, VS Code and other MCP clients read access to public X (Twitter) data through the [XCROP API](https://xcrop.io): profiles, posts, search, followers, trends, and checks for follows, reposts, replies and quotes.
 
