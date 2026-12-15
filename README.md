@@ -4,6 +4,10 @@
 
 An [MCP](https://modelcontextprotocol.io) server that gives Claude, Cursor, VS Code and other MCP clients read access to public X (Twitter) data through the [XCROP API](https://xcrop.io): profiles, posts, search, followers, trends, and checks for follows, reposts, replies and quotes.
 
+[Hosted connection and OAuth setup](https://xcrop.io/mcp) · [MCP tool reference](https://xcrop.io/docs/mcp-server) · [Choosing a tool for an X data question](https://xcrop.io/answers/twitter-mcp-tools)
+
+Check [service status](https://xcrop.io/status) before using post search. During maintenance, `/v2/search` returns `503 SEARCH_MAINTENANCE`
+
 - 14 read-only tools, nothing is ever posted
 - Runs on your own XCROP API key, free plan included (10,000 credits a month)
 - Zero dependencies, Node.js 18.17 or newer
